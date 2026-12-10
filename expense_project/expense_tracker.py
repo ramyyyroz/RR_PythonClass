@@ -3,7 +3,9 @@ import json
 import datetime
 from expense import Expense
 
-
+from file_repo import FilePersister
+from expense_service import ExpenseService
+from cli_ui import CliUserInterface
 
 
 #main function
@@ -102,6 +104,24 @@ def save_expense_to_file(expense, expense_file_path):
     with open(expense_file_path, "a") as f:
         f.write(f"{expense.name},{expense.category},{expense.amount}\n")
 
+
+def run_new_expense_tracker():
+
+    file_persister = FilePersister()
+
+    expense_file_path = os.path.join(
+        os.path.dirname(__file__),
+        "expenses_records.jsonl"
+    )
+
+    file_persister.create_expense_file(expense_file_path)
+
+    expense_service = ExpenseService(file_persister)
+
+    cli_ui = CliUserInterface(expense_service)
+
+    cli_ui.process_menu_choices()
+
 def summarize_expenses(expense_file_path):
     print(f"Summarizing User Expense")
     expenses = []
@@ -134,4 +154,4 @@ def summarize_expenses(expense_file_path):
 
    
 if __name__ == "__main__":
-    main()
+    run_new_expense_tracker()
