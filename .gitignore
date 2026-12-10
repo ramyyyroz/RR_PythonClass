@@ -217,6 +217,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-=======
 __pycache__/
->>>>>>> backup-expense-tracker
+
+expense_project/.venv/
+expense_project/Pipfile.lock
+
+expense_project/expenses_records.jsonl
