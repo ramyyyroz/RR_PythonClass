@@ -6,6 +6,7 @@ from expense import Expense
 from file_repo import FilePersister
 from expense_service import ExpenseService
 from cli_ui import CliUserInterface
+from database_repo import DatabasePersister
 
 
 #main function
@@ -106,21 +107,18 @@ def save_expense_to_file(expense, expense_file_path):
 
 
 def run_new_expense_tracker():
-
     file_persister = FilePersister()
+    database_persister = DatabasePersister()
 
-    expense_file_path = os.path.join(
-        os.path.dirname(__file__),
-        "expenses_records.jsonl"
-    )
+    expense_file_path = os.path.join(os.path.dirname(__file__), "expenses_records.jsonl")
 
     file_persister.create_expense_file(expense_file_path)
 
-    expense_service = ExpenseService(file_persister)
-
+    expense_service = ExpenseService(file_persister, database_persister)
     cli_ui = CliUserInterface(expense_service)
 
     cli_ui.process_menu_choices()
+    
 
 def summarize_expenses(expense_file_path):
     print(f"Summarizing User Expense")

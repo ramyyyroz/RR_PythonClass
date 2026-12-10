@@ -223,3 +223,4 @@ expense_project/.venv/
 expense_project/Pipfile.lock
 
 expense_project/expenses_records.jsonl
+expense_project/database.yaml

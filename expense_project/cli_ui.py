@@ -44,7 +44,17 @@ class CliUserInterface:
 
         try:
             expense_name = input("Expense Name: ")
-            expense_category = input("Category: ")
+            categories = ["Food", "Transport", "Home", "Entertainment", "Miscellaneous"]
+
+            for i, category in enumerate(categories):
+                print(f"{i + 1}. {category}")
+
+            choice = int(input("Category: "))
+            if choice < 1 or choice > len(categories):
+                print("Invalid category. DO IT AGAIN.")
+                return
+
+            expense_category = categories[choice - 1]
             expense_amount = float(input("Amount: "))
 
             expense = Expense(
@@ -70,7 +80,12 @@ class CliUserInterface:
             print(f"Problem adding expense: {e}")
 
     def view_expenses(self):
-        expenses = self.expense_service.get_expenses()
+        print("\n1. File")
+        print("2. Database")
+
+        choice = input("View expenses from: ")
+
+        expenses = self.expense_service.get_expenses(choice)
 
         for expense in expenses:
             print(expense)
